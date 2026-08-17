@@ -10,12 +10,18 @@ export function UserContextProvider({children}) {
 
   useEffect(() => {
     if (!user) {
-      axios.get('/profile').then(({data}) => {
-        setUser(data);
-        setReady(true);
-      });
+      axios.get('/profile')
+        .then(({data}) => {
+          setUser(data);
+          setReady(true);
+        })
+        .catch((err) => {
+          console.error('Profile fetch failed:', err);
+          setUser(null);
+          setReady(true);
+        });
     }
-  }, []);
+  }, [user]);
 
   const isLoggedIn = !!user; 
 

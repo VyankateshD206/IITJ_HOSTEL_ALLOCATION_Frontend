@@ -20,8 +20,7 @@ const UploadCSV = () => {
     formData.append('file', file);
     setMessage('Rooms started adding...');
     try {
-      
-      const response = await axios.post('http://localhost:4000/upload-csv', formData, {
+      const response = await axios.post('/upload-csv', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

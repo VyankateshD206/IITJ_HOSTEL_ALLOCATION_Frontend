@@ -30,7 +30,7 @@ export default function ProfilePage() {
     }
 
     try {
-      const response = await axios.delete(`http://localhost:4000/delete-rooms/${hostelId}`, {
+      const response = await axios.delete(`/delete-rooms/${hostelId}`, {
         withCredentials: true,
       });
       setDeleteMessage(response.data.message);

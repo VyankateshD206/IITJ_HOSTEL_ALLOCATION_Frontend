@@ -14,10 +14,10 @@ import axios from 'axios';
 import {UserContextProvider} from "./UserContext.jsx";
 import ProfilePage from './pages/ProfilePage.jsx';
 import RoomData from './pages/RoomData.jsx';
-// 'http://localhost:4000';
-axios.defaults.baseURL = 'https://iitj-hostel-allocation-backend.vercel.app' //'https://iitj-hostel-allocation-backend.vercel.app';
 
-axios.defaults.withCredentials=true;
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://iitj-hostel-allocation-backend.vercel.app';
+axios.defaults.baseURL = API_BASE_URL;
+axios.defaults.withCredentials = true;
 
 function App() {
   return (
